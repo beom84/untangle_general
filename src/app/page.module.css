@@ -371,13 +371,23 @@
 }
 
 .statsTitle {
-  margin: 0 auto 34px;
+  margin: 0 auto 14px;
   max-width: 900px;
   color: #fff;
   text-align: center;
   font-size: 48px;
   line-height: 1.08;
   letter-spacing: -0.03em;
+}
+
+.statsSubtitle {
+  margin: 0 auto 34px;
+  max-width: 760px;
+  color: rgb(255 255 255 / 80%);
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
 }
 
 .preRegisterCard {
@@ -394,10 +404,10 @@
 .preRegisterTitle {
   margin-bottom: 10px;
   color: #fff;
-  font-size: 28px;
-  line-height: 1.1;
+  font-size: 22px;
+  line-height: 1.2;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .preRegisterBody {
@@ -511,10 +521,11 @@
 
 .statValue {
   margin-bottom: 10px;
-  font-size: 64px;
-  line-height: 1;
+  font-size: 36px;
+  line-height: 1.18;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  white-space: pre-line;
 }
 
 .statCard p {
@@ -845,7 +856,7 @@
   }
 
   .preRegisterTitle {
-    font-size: 22px;
+    font-size: 17px;
   }
 
   .preRegisterBody {
@@ -873,7 +884,7 @@
   }
 
   .statValue {
-    font-size: 42px;
+    font-size: 26px;
     margin-bottom: 8px;
   }
 

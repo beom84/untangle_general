@@ -46,7 +46,7 @@ const valueProps = [
   },
   {
     title: "필요한 순간에 먼저 챙겨주는 동반자",
-    body: "기억해내야 할 때를 놓치지 않도록, 알림과 실행 가이드, 다시 시작할 수 있는 작은 제안을 건네줍니다.",
+    body: "기억해내야 할 때를 놓치지 않도록, 알림과 실행 가이드, 다시 시작할 수 있는 작은 제안부터 건네줍니다.",
     icon: "chat",
   },
 ];
@@ -70,7 +70,7 @@ const features: Feature[] = [
     },
   },
   {
-    eyebrow: "나에게 맞는 코칭",
+    eyebrow: "개인화된 코칭",
     title: "나에게 맞는 실행 전략 코칭",
     titleAccent: "실행 전략 코칭",
     description: "Untangle은 당신에게 맞는 실행 방식을 함께 설계합니다.",
@@ -89,7 +89,7 @@ const features: Feature[] = [
   },
   {
     eyebrow: "흐름을 놓치지 않도록",
-    title: "흐름을 놓치기 전에 먼저 도와주는 AI 어시스턴트",
+    title: "먼저 챙겨주는 AI 어시스턴트",
     titleAccent: "AI 어시스턴트",
     description: "Untangle은 당신이 모든 것을 기억해내길 기다리지 않습니다.",
     bullets: [
@@ -109,14 +109,14 @@ const features: Feature[] = [
 
 const stats: Stat[] = [
   {
-    value: "생각은 많은데\n정리가 어렵습니다",
-    text: "해야 할 일, 하고 싶은 일, 놓치면 안 되는 일이 머릿속에 동시에 떠오르면 무엇부터 해야 할지 흐려집니다.",
+    value: "생각은 많은데\n정리가 어려울 때",
+    text: "해야 할 일, 중요한 일은 많은데 어떻게 처리해야할 지 막막합니다.",
     sourceLabel: "",
     sourceHref: "",
   },
   {
     value: "계획은 세우지만\n실행이 어렵습니다",
-    text: "투두리스트는 길어지지만, 실제로 시작할 수 있는 첫 단계는 잘 보이지 않을 때가 많습니다.",
+    text: "투두리스트는 길어지지만, 무엇부터 당장 시작해야할지 고민이 될 때가 많습니다.",
     sourceLabel: "",
     sourceHref: "",
   },
@@ -276,7 +276,7 @@ export default function Home() {
           <nav className={styles.headerNav} aria-label="페이지 섹션">
             <a href="#intro" onClick={() => track("nav_clicked", { destination: "intro" })}>기능 소개</a>
             <a href="#features" onClick={() => track("nav_clicked", { destination: "features" })}>주요 기능</a>
-            <a href="#pre-register" onClick={() => track("nav_clicked", { destination: "stats" })}>ADHD 데이터</a>
+            <a href="#pre-register" onClick={() => track("nav_clicked", { destination: "stats" })}>왜 Untangle인가</a>
           </nav>
           <a className={styles.topbarCta} href="#pre-register" onClick={() => track("cta_clicked", { location: "topbar" })}>
             사전 등록하기
@@ -290,12 +290,16 @@ export default function Home() {
             <div className={styles.heroContent}>
               <p className={styles.heroEyebrow}>생각이 많아도, 하루는 가볍게 정리되도록</p>
               <h1 className={styles.heroTitle}>
-                함께 생각을 정리하고
+                생각을 정리하고
                 <br />
-                실행까지 이어주는 AI 파트너
+                실행으로 이어주는
+                <br />
+                AI 파트너
               </h1>
               <p className={styles.heroBody}>
-                할 일은 많은데 어디서부터 시작해야 할지 막막한 순간, Untangle이 생각을 정리하고 우선순위를 잡아주며 오늘 할 수 있는 만큼 움직일 수 있게 도와줍니다.
+                할 일은 많은데 어디서부터 시작해야 할지 막막한 순간,
+                <br />
+                Untangle이 당신의 첫 출발을 돕습니다.
               </p>
               <div className={styles.heroActions}>
                 <a
@@ -323,10 +327,12 @@ export default function Home() {
         <section id="intro" className={styles.introSection} data-section="intro">
           <div className={styles.containerNarrow}>
             <h2 className={styles.introTitle}>
-              Untangle, 복잡한 하루를 정리하는 AI 실행 파트너
+              Untangle,
+              <br />
+              복잡한 하루를 정리하는 올인원 관리 파트너
             </h2>
             <p className={styles.introSubtitle}>
-              머릿속에 흩어진 할 일, 미뤄둔 계획, 자꾸 놓치는 일정을 한곳에서 정리하고 지금 필요한 다음 행동까지 제안합니다.
+              당신의 삶에 맞춰 반응하는 AI, 당신의 집중력을 높이고 앞으로 나아가게 도와줍니다.
             </p>
             <div className={styles.valueGrid}>
               {valueProps.map((item) => (
@@ -407,7 +413,7 @@ export default function Home() {
         <section id="pre-register" className={styles.statsSection} data-section="stats">
           <div className={styles.container}>
             <h2 className={styles.statsTitle}>
-              우리가 이 문제에 집중하는 이유
+              이런 분들에게 추천합니다
             </h2>
             <p className={styles.statsSubtitle}>
               많은 사람들은 능력이 부족해서가 아니라, 너무 많은 생각과 할 일 속에서 시작점을 잃습니다.
@@ -461,7 +467,7 @@ export default function Home() {
                 </div>
               ) : (
                 <>
-                  <p className={styles.preRegisterTitle}>복잡한 하루를 조금 더 가볍게 시작해보세요</p>
+                  <p className={styles.preRegisterTitle}>사전 등록하기 — 복잡한 하루를 조금 더 가볍게 시작해보세요</p>
                   <p className={styles.preRegisterBody}>
                     Untangle 출시 소식과 초기 이용 기회를 가장 먼저 받아보세요. 연락받기 편한 방식을 하나만 남겨주시면, 준비되는 대로 가장 먼저 알려드릴게요.
                   </p>
