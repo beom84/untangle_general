@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untangle — Design Preview</title>
+  <style>
+    html { scroll-behavior: smooth; }
+    html, body { max-width: 100vw; overflow-x: hidden; }
+    body {
+      min-height: 100vh;
+      color: #161616;
+      background: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+
+    /* ── Layout ── */
+    .page { color: #161616; background: #fff; }
+    .container,
+    .container-narrow,
+    .container-faq,
+    .header-inner {
+      width: min(100%, 1240px);
+      margin: 0 auto;
+      padding: 0 30px;
+    }
+    .container-narrow { max-width: 980px; }
+    .container-faq { max-width: 940px; }
+
+    /* ── Header ── */
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 30;
+      background: rgb(8 35 29 / 24%);
+      border-bottom: 1px solid rgb(255 255 255 / 12%);
+      box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
+      backdrop-filter: blur(18px);
+      transition: background-color .25s ease, backdrop-filter .25s ease, box-shadow .25s ease;
+    }
+    .header-scrolled {
+      background: rgb(8 35 29 / 44%);
+      border-bottom-color: rgb(255 255 255 / 18%);
+      box-shadow: 0 16px 36px rgb(0 0 0 / 16%);
+      backdrop-filter: blur(22px);
+    }
+    .header-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: inline-flex; align-items: center; }
+    .brand-text {
+      color: #fff;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .header-nav { display: flex; align-items: center; gap: 32px; }
+    .header-nav a {
+      color: rgb(255 255 255 / 80%);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: color .15s ease;
+    }
+    .header-nav a:hover { color: #fff; }
+    .topbar-cta {
+      min-height: 42px;
+      padding: 0 18px;
+      border: 1px solid rgb(255 255 255 / 24%);
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgb(255 255 255 / 92%);
+      color: #11443a;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgb(0 0 0 / 12%);
+    }
+
+    /* ── Hero ── */
+    .hero-shell {
+      padding: 0 30px;
+      background: #fff;
+    }
+    .hero {
+      width: min(100%, 1240px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 580px) minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      border-radius: 0 0 40px 40px;
+      background-image: linear-gradient(318deg, #479949 22%, #007e9c 100%);
+      min-height: 920px;
+    }
+    .hero-content {
+      padding: 179px 0 180px 20px;
+      max-width: 560px;
+    }
+    .hero-eyebrow {
+      margin-bottom: 18px;
+      color: rgb(255 255 255 / 78%);
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .hero-title {
+      color: #fff;
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .hero-body {
+      margin: 18px 0 20px;
+      color: rgb(255 255 255 / 89%);
+      font-size: 25px;
+      line-height: 1.28;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+    }
+    .cta-primary {
+      min-width: 214px;
+      padding: 18px 36px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffe813;
+      color: #09251c;
+      box-shadow: 0 0 10px rgb(0 0 0 / 50%);
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .cta-arrow {
+      width: 22px;
+      height: 22px;
+      border: 2px solid currentColor;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      line-height: 1;
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      padding-right: 0;
+      align-self: flex-end;
+    }
+    .hero-visual img {
+      width: min(100%, 430px);
+      height: auto;
+      margin: 130px 50px 40px 0;
+      filter: drop-shadow(0 22px 45px rgb(0 0 0 / 18%));
+    }
+
+    /* ── Intro ── */
+    .intro-section { padding: 60px 0 38px; }
+    .intro-title {
+      margin: 0 auto 10px;
+      max-width: 760px;
+      color: #000;
+      text-align: center;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .intro-subtitle {
+      margin: 0 auto;
+      max-width: 920px;
+      color: #6c7275;
+      text-align: center;
+      font-size: 26px;
+      line-height: 1.25;
+      letter-spacing: -0.046em;
+    }
+    .value-grid {
+      margin-top: 74px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+    .value-card { padding: 0 16px; text-align: center; }
+    .value-icon { width: 64px; height: 64px; margin: 0 auto 22px; color: #111; }
+    .value-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .value-card h3 {
+      margin-bottom: 12px;
+      font-size: 31px;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+    }
+    .value-card p { color: #6c7275; font-size: 20px; line-height: 1.55; }
+
+    /* ── Features ── */
+    .features-section { padding: 22px 0 58px; }
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+      gap: 30px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+    .feature-reverse .feature-text { order: 2; }
+    .feature-reverse .feature-visual-frame { order: 1; }
+    .feature-text { padding: 10px 0; }
+    .eyebrow { color: #6c7275; font-size: 26px; line-height: 1.2; margin-bottom: 10px; }
+    .feature-text h2 {
+      max-width: 640px;
+      color: #101010;
+      font-size: 58px;
+      line-height: 1.02;
+      letter-spacing: -0.048em;
+    }
+    .feature-accent { color: #4f8f9b; }
+    .feature-description { margin: 18px 0 20px; color: #333; font-size: 21px; line-height: 1.45; }
+    .feature-list { list-style: none; }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 20px;
+      color: #1b1b1b;
+      font-size: 17px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .check { color: #8dbdc8; font-size: 19px; line-height: 1.15; }
+    .feature-visual-frame { display: flex; justify-content: center; }
+    .feature-visual {
+      width: min(100%, 520px);
+      min-height: 560px;
+      padding: 26px 26px 0;
+      border-radius: 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgb(255 255 255 / 24%), transparent 48%),
+        linear-gradient(140deg, #4c8d9b 0%, #64b760 100%);
+      overflow: hidden;
+    }
+    .feature-visual img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      border-radius: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 22px 42px rgb(0 0 0 / 16%));
+    }
+    .feature-visual-dark {
+      background:
+        radial-gradient(circle at 50% 0%, rgb(255 255 255 / 18%), transparent 48%),
+        linear-gradient(140deg, #1a3a4a 0%, #2a4a3a 100%);
+    }
+
+    /* ── Stats & Pre-register ── */
+    .stats-section {
+      padding: 64px 0 72px;
+      background-image: linear-gradient(318deg, #479949 22%, #007e9c 100%);
+      scroll-margin-top: 96px;
+    }
+    .stats-title {
+      margin: 0 auto 34px;
+      max-width: 900px;
+      color: #fff;
+      text-align: center;
+      font-size: 48px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .stat-card { text-align: center; color: #fff; }
+    .stat-value {
+      margin-bottom: 10px;
+      font-size: 64px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .stat-card p { margin-bottom: 10px; font-size: 18px; line-height: 1.45; }
+    .stat-card a { font-size: 12px; line-height: 1.4; opacity: .95; }
+
+    .pre-register-card {
+      max-width: 980px;
+      margin: 72px auto 0;
+      padding: 28px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 24px;
+      background: rgb(255 255 255 / 12%);
+      box-shadow: 0 20px 50px rgb(0 0 0 / 12%);
+      backdrop-filter: blur(14px);
+    }
+    .pre-register-title {
+      margin-bottom: 10px;
+      color: #fff;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .pre-register-body {
+      margin-bottom: 20px;
+      color: rgb(255 255 255 / 88%);
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    .contact-toggle {
+      display: inline-flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 10%);
+    }
+    .contact-toggle-btn {
+      min-width: 104px;
+      height: 40px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgb(255 255 255 / 78%);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .contact-toggle-btn.active { background: #fff; color: #0f2a22; }
+    .pre-register-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .pre-register-field { display: flex; flex-direction: column; gap: 8px; }
+    .pre-register-field span { color: #fff; font-size: 14px; line-height: 1.2; font-weight: 600; }
+    .pre-register-field input {
+      width: 100%;
+      min-height: 56px;
+      padding: 0 18px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 94%);
+      color: #14211c;
+      outline: none;
+    }
+    .pre-register-field input::placeholder { color: #6c7275; }
+    .pre-register-btn {
+      min-height: 56px;
+      padding: 0 26px;
+      border: 0;
+      border-radius: 14px;
+      background: #ffe813;
+      color: #09251c;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+      align-self: flex-end;
+    }
+    .pre-register-success { padding: 16px 0; }
+
+    /* ── FAQ ── */
+    .faq-section { padding: 72px 0 46px; }
+    .faq-title { margin-bottom: 22px; font-size: 42px; line-height: 1.05; letter-spacing: -0.03em; }
+    .faq-list { border-top: 1px solid #dfdfdf; }
+    .faq-item { border-bottom: 1px solid #dfdfdf; }
+    .faq-btn {
+      width: 100%;
+      padding: 22px 0;
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: transparent;
+      color: #141414;
+      text-align: left;
+      font: inherit;
+      font-size: 21px;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    .faq-icon { flex: none; width: 28px; text-align: center; color: #4d4d4d; font-size: 28px; }
+    .faq-answer { padding: 0 0 24px; display: none; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-answer p { margin-bottom: 14px; color: #333; font-size: 17px; line-height: 1.65; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1240px) {
+      .hero { min-height: 860px; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); }
+      .hero-title { font-size: 48px; }
+      .hero-body { font-size: 22px; }
+      .intro-title, .feature-text h2, .stats-title { font-size: 38px; }
+      .intro-subtitle { font-size: 22px; }
+      .value-card h3 { font-size: 26px; }
+    }
+    @media (max-width: 1024px) {
+      .container, .container-narrow, .container-faq, .header-inner { padding: 0 20px; }
+      .hero-shell { padding: 0; }
+      .hero { border-radius: 0; min-height: 0; grid-template-columns: 1fr; gap: 0; }
+      .hero-content { max-width: 451px; padding: 150px 20px 34px; }
+      .hero-body { font-size: 22px; line-height: 1.3; }
+      .hero-visual { padding: 0; }
+      .hero-visual img { width: min(100%, 360px); margin: 0; }
+      .value-grid { grid-template-columns: 1fr; gap: 50px; }
+      .feature, .feature-reverse { grid-template-columns: 1fr; gap: 22px; margin-bottom: 44px; }
+      .feature-reverse .feature-text, .feature-reverse .feature-visual-frame { order: initial; }
+      .feature-text h2 { font-size: 36px; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 18px; }
+      .pre-register-btn { width: 100%; align-self: stretch; }
+    }
+    @media (max-width: 767px) {
+      .header-inner { height: 72px; }
+      .header-nav { display: none; }
+      .topbar-cta { min-height: 38px; padding: 0 14px; font-size: 13px; }
+      .brand-text { font-size: 20px; }
+      .hero-content { padding: 126px 16px 26px; }
+      .hero-eyebrow { margin-bottom: 14px; font-size: 16px; }
+      .hero-title { font-size: 33px; line-height: 1.24; letter-spacing: -0.04em; }
+      .hero-body { margin-top: 16px; margin-bottom: 22px; font-size: 25px; line-height: 1.3; }
+      .hero-actions { gap: 12px 14px; }
+      .hero-visual { padding-top: 110px; justify-content: center; }
+      .hero-visual img { width: min(100%, 312px); margin: 0 auto; display: block; }
+      .intro-section { padding: 54px 0 24px; }
+      .intro-title { max-width: 360px; font-size: 28px; line-height: 1.1; margin-bottom: 12px; }
+      .intro-subtitle { font-size: 17px; line-height: 1.3; letter-spacing: -0.02em; }
+      .value-grid { margin-top: 54px; gap: 44px; }
+      .value-icon { width: 48px; height: 48px; margin-bottom: 18px; }
+      .value-card { padding: 0; }
+      .value-card h3 { font-size: 16px; line-height: 1.35; margin-bottom: 10px; }
+      .value-card p { font-size: 14px; line-height: 1.6; }
+      .features-section { padding: 30px 0 26px; }
+      .eyebrow { font-size: 16px; margin-bottom: 10px; }
+      .feature-text h2 { font-size: 22px; line-height: 1.16; }
+      .feature-description { margin-top: 14px; margin-bottom: 18px; font-size: 16px; line-height: 1.45; }
+      .feature-list li { gap: 10px; margin-bottom: 16px; font-size: 14px; line-height: 1.55; }
+      .feature-visual { min-height: 360px; padding: 18px 18px 0; border-radius: 18px; }
+      .feature-visual img { max-width: 280px; filter: drop-shadow(0 18px 30px rgb(0 0 0 / 14%)); }
+      .stats-section { padding: 48px 0 56px; }
+      .stats-title { font-size: 24px; line-height: 1.18; margin-bottom: 28px; }
+      .pre-register-card { margin-top: 56px; padding: 20px 18px; border-radius: 18px; }
+      .pre-register-title { font-size: 22px; }
+      .pre-register-body { font-size: 15px; line-height: 1.55; }
+      .pre-register-btn { margin-top: 12px; }
+      .contact-toggle { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+      .contact-toggle-btn { width: 100%; }
+      .stats-grid { grid-template-columns: 1fr; gap: 28px; }
+      .stat-value { font-size: 42px; margin-bottom: 8px; }
+      .stat-card p { font-size: 16px; }
+      .faq-section { padding: 54px 0 22px; }
+      .faq-title { font-size: 28px; }
+      .faq-btn { padding: 18px 0; font-size: 17px; line-height: 1.4; }
+      .faq-answer p { font-size: 15px; line-height: 1.7; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Untangle home">
+        <span class="brand-text">Untangle</span>
+      </a>
+      <nav class="header-nav" aria-label="페이지 섹션">
+        <a href="#intro">기능 소개</a>
+        <a href="#features">주요 기능</a>
+        <a href="#pre-register">ADHD 데이터</a>
+      </nav>
+      <a class="topbar-cta" href="#pre-register">사전 등록하기</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero-shell">
+      <div class="hero">
+        <div class="hero-content">
+          <p class="hero-eyebrow">ADHD를 위한 Untangle</p>
+          <h1 class="hero-title">
+            함께 생각을 정리하고<br />
+            나를 이해하는 파트너
+          </h1>
+          <p class="hero-body">
+            하루를 정리하고, 내 뇌를 더 잘 이해하고, 삶을 바꾸도록
+            설계된 AI 코치와 함께 잠재력을 끌어올려 보세요.
+          </p>
+          <div class="hero-actions">
+            <a class="cta-primary" href="#pre-register">
+              사전 등록하기
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img
+            src="public/source-assets/hero-phone-cutout-v2.png"
+            alt="Untangle mobile app preview"
+            width="495"
+            height="977"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro / Value Props -->
+    <section id="intro" class="intro-section">
+      <div class="container-narrow">
+        <h2 class="intro-title">
+          Untangle, ADHD를 위한 올인원 관리 파트너
+        </h2>
+        <p class="intro-subtitle">
+          당신의 삶에 맞춰 반응하는 AI 지원으로
+          집중력을 높이고, 다시 앞으로 나아가게 합니다.
+        </p>
+        <div class="value-grid">
+
+          <!-- Card 1: Brain -->
+          <article class="value-card">
+            <div class="value-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M19.5 10c-4.4 0-8 3.6-8 8v1c-2 1.2-3.5 3.5-3.5 6.2 0 3.4 2.4 6.2 5.7 6.8.4 3.5 3.4 6.3 7 6.3 1.7 0 3.3-.6 4.6-1.6 1.3 1 2.9 1.6 4.6 1.6 3.7 0 6.7-2.8 7-6.4 3.2-.7 5.6-3.5 5.6-6.8 0-2.7-1.5-5-3.5-6.2v-1c0-4.4-3.6-8-8-8-2.2 0-4.2.9-5.6 2.4A7.8 7.8 0 0 0 19.5 10Z" />
+                <path d="M25.5 12.8v22.5M19.4 15.6c2 1 3.3 3 3.3 5.3v1.4c0 2.6-1.6 4.9-4 5.9m12.9-12.6c-2 1-3.3 3-3.3 5.3v1.4c0 2.6 1.6 4.9 4 5.9M16.4 24.6c1.9.1 3.6 1.1 4.7 2.7m10.5-2.7a6.4 6.4 0 0 0-4.7 2.7" />
+              </svg>
+            </div>
+            <h3>나만을 위한 ADHD 파트너</h3>
+            <p>Untangle은 당신의 고유한 어려움과 강점을 이해하고, 함께 발전해 나가는 맞춤형 전략을 제안합니다.</p>
+          </article>
+
+          <!-- Card 2: Calendar -->
+          <article class="value-card">
+            <div class="value-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M13 10.5v6M35 10.5v6M11 17.5h26M14 37h20a3 3 0 0 0 3-3V15a3 3 0 0 0-3-3H14a3 3 0 0 0-3 3v19a3 3 0 0 0 3 3Z" />
+                <path d="M18 24h6v7h-6zM31.5 17.3a5.8 5.8 0 1 1 0 11.5 5.8 5.8 0 0 1 0-11.5Zm0 0v3.2l2 1.8" />
+              </svg>
+            </div>
+            <h3>똑똑한 하루 계획과 할 일 관리</h3>
+            <p>벅찬 일을 실행 가능한 단계로 나누고, 하루의 우선순위를 정하고, 상황에 맞게 계획을 조정할 수 있도록 도와줍니다.</p>
+          </article>
+
+          <!-- Card 3: Chat -->
+          <article class="value-card">
+            <div class="value-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M11 13h26a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H23l-7.5 5v-5H11a3 3 0 0 1-3-3V16a3 3 0 0 1 3-3Z" />
+                <path d="M16 21h16M16 26h10" />
+              </svg>
+            </div>
+            <h3>언제나 곁에 있는 ADHD 동반자</h3>
+            <p>필요한 순간마다 알림, 집중 전략, 그리고 다시 움직일 수 있는 힘을 낮과 밤 구분 없이 건네드립니다.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features-section">
+      <div class="container">
+
+        <!-- Feature 1 -->
+        <article class="feature">
+          <div class="feature-text">
+            <p class="eyebrow">생산성을 높이는 방식</p>
+            <h2>ADHD에 맞춰 설계된 <span class="feature-accent">할 일 관리</span></h2>
+            <p class="feature-description">Untangle은 당신의 할 일을 이렇게 함께 정리합니다:</p>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>그날의 에너지에 맞춰 하루 계획을 세워주고</span></li>
+              <li><span class="check">✓</span><span>복잡한 프로젝트를 실행 가능한 단계로 나누고</span></li>
+              <li><span class="check">✓</span><span>하루 동안 바뀌는 상황에 맞게 유연하게 조정합니다</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual-frame">
+            <div class="feature-visual">
+              <img src="public/source-assets/feature-1-cutout.png" alt="Untangle task planner screenshot" width="535" height="728" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 2 (reverse) -->
+        <article class="feature feature-reverse">
+          <div class="feature-text">
+            <p class="eyebrow">나에게 맞는 코칭</p>
+            <h2>개인화된 <span class="feature-accent">ADHD 코칭</span></h2>
+            <p class="feature-description">Untangle은 당신에게 맞는 실행 전략을 함께 설계합니다:</p>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>당신의 ADHD 강점과 반복되는 어려움을 파악하고</span></li>
+              <li><span class="check">✓</span><span>실제로 지속 가능한 전략을 함께 만들고</span></li>
+              <li><span class="check">✓</span><span>필요한 순간마다 바로 실행할 수 있는 가이드를 제공합니다</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual-frame">
+            <div class="feature-visual">
+              <img src="public/source-assets/feature-2-cutout.png" alt="Untangle coaching support screenshot" width="535" height="728" />
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="feature">
+          <div class="feature-text">
+            <p class="eyebrow">흐름을 놓치지 않도록</p>
+            <h2>먼저 챙겨주는 <span class="feature-accent">AI 어시스턴트</span></h2>
+            <p class="feature-description">Untangle은 당신이 기억해내길 기다리지 않습니다:</p>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span>할 일을 시작할 수 있도록 적절한 순간에 가볍게 알려주고</span></li>
+              <li><span class="check">✓</span><span>중요한 일정이나 미뤄둔 일을 놓치지 않게 점검해주고</span></li>
+              <li><span class="check">✓</span><span>그날의 흐름에 맞는 실행 전략을 바로 제안합니다</span></li>
+            </ul>
+          </div>
+          <div class="feature-visual-frame">
+            <div class="feature-visual feature-visual-dark">
+              <img src="public/source-assets/feature-3-cutout.png" alt="Untangle proactive messages screenshot" width="540" height="722" />
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Stats & Pre-register -->
+    <section id="pre-register" class="stats-section">
+      <div class="container">
+        <h2 class="stats-title">ADHD, 우리가 이 문제에 집중하는 이유</h2>
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <div class="stat-value">4.4%</div>
+            <p>성인 중 4.4%가 ADHD를 겪고 있지만, 도움을 받는 비율은 20% 미만입니다</p>
+            <a href="https://www.nimh.nih.gov/health/statistics/attention-deficit-hyperactivity-disorder-adhd" target="_blank" rel="noreferrer">(Source: National Institute of Health)</a>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-value">80%</div>
+            <p>ADHD를 가진 성인의 80%는 정리, 시간 관리, 할 일 완료에 어려움을 겪습니다</p>
+            <a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noreferrer">(Source: Journal of Attention Disorders)</a>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-value">3X</div>
+            <p>ADHD를 가진 성인은 스트레스, 우울, 정서적 어려움을 겪을 가능성이 3배 높습니다</p>
+            <a href="https://www.ncbi.nlm.nih.gov/" target="_blank" rel="noreferrer">(Source: National Comorbidity Survey Replication)</a>
+          </article>
+
+        </div>
+
+        <!-- Pre-register form -->
+        <form class="pre-register-card" id="pre-register-form">
+          <p class="pre-register-title">사전 등록하기</p>
+          <p class="pre-register-body">
+            연락받기 편한 방식 하나만 선택해 남겨주시면 출시 소식을 가장 먼저 알려드릴게요.
+          </p>
+          <div class="contact-toggle" role="group" aria-label="연락 수단 선택">
+            <button type="button" class="contact-toggle-btn active" id="btn-phone" onclick="switchMode('phone')">전화번호</button>
+            <button type="button" class="contact-toggle-btn" id="btn-email" onclick="switchMode('email')">이메일</button>
+          </div>
+          <div class="pre-register-fields">
+            <label class="pre-register-field">
+              <span id="input-label">전화번호</span>
+              <input id="contact-input" type="tel" name="phone" placeholder="010-1234-5678" pattern="[0-9]{3}-[0-9]{4}-[0-9]{4}" required />
+            </label>
+          </div>
+          <button type="submit" class="pre-register-btn">사전 등록하기</button>
+        </form>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <div class="container-faq">
+        <h2 class="faq-title">자주 묻는 질문</h2>
+        <div class="faq-list">
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>Untangle은 ChatGPT 같은 일반 AI와 무엇이 다른가요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>ChatGPT 같은 일반 AI도 대화를 도와줄 수는 있지만, ADHD 지원을 위해 특별히 설계된 도구는 아닙니다.</p>
+              <p>Untangle은 일정과 할 일 맥락을 이해하는 ADHD 전용 코치이자 어시스턴트로 설계되었습니다. 시간이 지날수록 사용자의 패턴, 어려움, 목표를 더 깊이 이해하게 되고, 그에 맞는 더 개인화된 전략을 제안할 수 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>왜 일반적인 투두 앱이나 일정 관리 앱 대신 Untangle을 써야 하나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>ADHD가 있는 많은 사람들에게는 투두 리스트를 만드는 일 자체도 버겁게 느껴질 수 있습니다. 일반 앱은 의욕이 충분할 때는 도움이 되지만, 막막하거나 집중이 흐트러질 때는 한계가 있습니다.</p>
+              <p>Untangle은 하루 상태에 맞춰 계획 수준을 조절하고, 할 일을 작은 단계로 나누고, 필요한 타이밍에 리마인드를 제공합니다. 단순히 적어두는 앱이 아니라, 실제로 실행까지 이어지도록 돕는 도구입니다.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>SNS에서 자주 보이는 다른 ADHD 앱과는 무엇이 다른가요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>많은 ADHD 앱은 정보 제공이나 일반적인 팁 중심으로 구성되어 있습니다. 그런 정보도 유용하지만, 실제 하루를 운영하는 데에는 별도의 실행 도구가 필요합니다.</p>
+              <p>Untangle은 ADHD 관리에 대한 이해를 바탕으로, 매일의 일정과 할 일 안에서 바로 실행할 수 있는 형태로 도움을 제공합니다. 즉, 지식 전달을 넘어서 실제 행동 변화까지 연결하는 데 초점이 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>Untangle이 정말 제 ADHD 특성을 이해할 수 있나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>네. Untangle은 각 사용자의 ADHD 패턴을 더 깊고 구체적으로 이해하도록 설계되어 있습니다.</p>
+              <p>단순히 정해진 답을 반복하는 AI가 아니라, 지속적인 상호작용을 통해 사용자의 습관, 어려움, 선호하는 방식 등을 학습합니다. 사용할수록 더 정확하게 필요를 예측하고, 더 맞춤형 전략을 제안할 수 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>공식적으로 ADHD 진단을 받지 않았어도 사용할 수 있나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>물론입니다. Untangle은 공식 진단을 받은 사람만을 위한 도구가 아닙니다.</p>
+              <p>ADHD와 비슷한 어려움을 겪고 있거나, 실행 기능 문제로 일상 관리가 어렵거나, 전반적으로 신경다양성 맥락에서 도움이 필요한 경우에도 유용할 수 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>Untangle을 쓰다 보면 AI에 의존하게 되지 않을까요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>그렇지 않습니다. Untangle의 목표는 사용자가 ADHD를 더 잘 관리할 수 있도록 돕는 것입니다.</p>
+              <p>장기적으로는 스스로 조절하고 실행하는 힘을 키우는 방향을 지향합니다.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>Untangle이 인간 코치나 치료사를 대체할 수 있나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Untangle은 유용한 지원 도구이지만, 전문적인 의료 조언이나 치료를 대신할 수는 없습니다.</p>
+              <p>기존 치료나 코칭과 함께 사용할 때 더 효과적일 수 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>내 데이터는 안전한가요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Untangle은 개인정보 보호와 데이터 보안을 매우 중요하게 다룹니다. 업계 표준 수준의 암호화와 엄격한 데이터 보호 원칙을 따릅니다.</p>
+              <p>개인정보는 판매되거나 제3자와 공유되지 않으며, 원하면 언제든 데이터 삭제를 요청할 수 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-btn" onclick="toggleFaq(this)">
+              <span>Untangle은 언제 사용할 수 있고, 가격은 어떻게 되나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>출시 후에는 무료 체험 기간을 통해 Untangle의 기능을 직접 경험해볼 수 있습니다.</p>
+              <p>초기 사용자에게는 베타 또는 파일럿 기간 동안 특별 할인 혜택이 제공될 예정입니다.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-icon').textContent = '+';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      icon.textContent = '−';
+    }
+  }
+
+  function switchMode(mode) {
+    const input = document.getElementById('contact-input');
+    const label = document.getElementById('input-label');
+    const btnPhone = document.getElementById('btn-phone');
+    const btnEmail = document.getElementById('btn-email');
+    if (mode === 'phone') {
+      input.type = 'tel';
+      input.name = 'phone';
+      input.placeholder = '010-1234-5678';
+      input.pattern = '[0-9]{3}-[0-9]{4}-[0-9]{4}';
+      label.textContent = '전화번호';
+      btnPhone.classList.add('active');
+      btnEmail.classList.remove('active');
+    } else {
+      input.type = 'email';
+      input.name = 'email';
+      input.placeholder = 'name@example.com';
+      input.removeAttribute('pattern');
+      label.textContent = '이메일 주소';
+      btnEmail.classList.add('active');
+      btnPhone.classList.remove('active');
+    }
+  }
+
+  document.getElementById('pre-register-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.innerHTML = '<div class="pre-register-success"><p class="pre-register-title">사전 등록이 완료되었습니다!</p><p class="pre-register-body">출시 소식을 가장 먼저 알려드릴게요. 기대해 주세요.</p></div>';
+  });
+</script>
+</body>
+</html>
