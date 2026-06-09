@@ -14,6 +14,8 @@ const HEADERS = [
   "surveyCompletedAt",
   "updatedAt",
   "variant",
+  "thoughtCategory",
+  "thoughtCategoryOther",
 ];
 
 function doGet() {
@@ -122,6 +124,8 @@ function upsertSurvey_(sheet, payload) {
   record.surveyCompletedAt = payload.surveyCompletedAt || "";
   record.updatedAt = payload.updatedAt || new Date().toISOString();
   record.variant = payload.variant || record.variant || "";
+  record.thoughtCategory = payload.thoughtCategory || "";
+  record.thoughtCategoryOther = payload.thoughtCategoryOther || "";
 
   writeRecord_(sheet, rowIndex, record);
 }
