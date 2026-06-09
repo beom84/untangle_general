@@ -156,8 +156,8 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #ffe813;
-  color: #09251c;
+  background: #efa36a;
+  color: #123b35;
   box-shadow: 0 0 10px rgb(0 0 0 / 50%);
   font-size: 19px;
   font-weight: 600;
@@ -483,8 +483,8 @@
   padding: 0 26px;
   border: 0;
   border-radius: 14px;
-  background: #ffe813;
-  color: #09251c;
+  background: #efa36a;
+  color: #123b35;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
@@ -599,6 +599,181 @@
   line-height: 1.65;
 }
 
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgb(7 18 15 / 52%);
+  backdrop-filter: blur(10px);
+}
+
+.modalCard {
+  width: min(100%, 760px);
+  max-height: min(100vh - 48px, 920px);
+  overflow: auto;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 30px 90px rgb(0 0 0 / 26%);
+}
+
+.modalContent {
+  padding: 32px;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.modalStep {
+  color: #6c7275;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.modalCloseButton {
+  border: 0;
+  background: transparent;
+  color: #4f5c58;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modalTitle {
+  margin: 0 0 10px;
+  color: #101010;
+  font-size: 34px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.modalBody {
+  margin: 0 0 22px;
+  color: #525a5d;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.modalCheckboxGroup {
+  display: grid;
+  gap: 12px;
+}
+
+.modalCheckbox {
+  min-height: 58px;
+  padding: 0 16px;
+  border: 1px solid #d8e0e2;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  color: #182220;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.modalCheckbox input {
+  margin: 0;
+  flex: none;
+}
+
+.modalCheckbox span {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.modalCheckboxChecked {
+  border-color: #4f8f9b;
+  background: #eef7f8;
+  box-shadow: 0 0 0 1px rgb(79 143 155 / 18%);
+}
+
+.modalField {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modalLabel {
+  color: #182220;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.modalInput {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid #d8e0e2;
+  border-radius: 14px;
+  background: #fff;
+  color: #182220;
+  outline: none;
+}
+
+.modalError {
+  margin-top: 16px;
+  color: #b53333;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.modalStatus {
+  min-height: 22px;
+  margin-top: 14px;
+  color: #4f5c58;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.modalFooter {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modalPrimaryButton,
+.modalSecondaryButton {
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modalPrimaryButton {
+  border: 0;
+  background: #0f2a22;
+  color: #fff;
+}
+
+.modalSecondaryButton {
+  border: 1px solid #d8e0e2;
+  background: #fff;
+  color: #182220;
+}
+
 
 @media (max-width: 1240px) {
   .hero {
@@ -699,6 +874,17 @@
     align-self: stretch;
   }
 
+  .modalOverlay {
+    padding: 18px;
+  }
+
+  .modalContent {
+    padding: 24px;
+  }
+
+  .modalTitle {
+    font-size: 30px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -875,6 +1061,44 @@
   }
 
   .contactToggleButton {
+    width: 100%;
+  }
+
+  .modalOverlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modalCard {
+    width: 100%;
+    max-height: min(100vh, 920px);
+    border-radius: 28px 28px 0 0;
+  }
+
+  .modalContent {
+    padding: 24px 18px 18px;
+  }
+
+  .modalTitle {
+    font-size: 28px;
+  }
+
+  .modalBody {
+    font-size: 16px;
+  }
+
+  .modalCheckbox {
+    min-height: 54px;
+    padding: 0 14px;
+  }
+
+  .modalFooter {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .modalPrimaryButton,
+  .modalSecondaryButton {
     width: 100%;
   }
 
