@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { initAmplitude, track } from "@/lib/amplitude";
 import type { ContactMode } from "@/lib/contact";
@@ -1333,6 +1334,13 @@ export default function Home() {
                   <p className={styles.preRegisterBody}>
                     출시 소식을 가장 먼저 알려드릴게요. 기대해 주세요.
                   </p>
+                  <p className={styles.preRegisterConsent}>
+                    등록 시 이용 약관 및{" "}
+                    <Link href="/privacy" className={styles.inlineTextLink}>
+                      개인정보 처리방침
+                    </Link>
+                    에 동의하게 됩니다.
+                  </p>
                 </div>
               ) : (
                 <>
@@ -1415,6 +1423,13 @@ export default function Home() {
                   >
                     {isSubmitting ? "등록 중..." : "사전 등록하기"}
                   </button>
+                  <p className={styles.preRegisterConsent}>
+                    등록 시 이용 약관 및{" "}
+                    <Link href="/privacy" className={styles.inlineTextLink}>
+                      개인정보 처리방침
+                    </Link>
+                    에 동의하게 됩니다.
+                  </p>
                 </>
               )}
             </form>
@@ -1457,6 +1472,25 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <footer className={styles.siteFooter}>
+          <div className={styles.siteFooterInner}>
+            <p className={styles.siteFooterBrand}>Untangle</p>
+            <div className={styles.siteFooterLinks}>
+              <Link href="/privacy" className={styles.siteFooterLink}>
+                개인정보 처리방침
+              </Link>
+              <a
+                href="https://open.kakao.com/o/sgF3hZyi"
+                target="_blank"
+                rel="noreferrer"
+                className={styles.siteFooterLink}
+              >
+                문의하기
+              </a>
+            </div>
+          </div>
+        </footer>
       </main>
 
       {shouldShowSurveyModal ? (
